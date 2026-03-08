@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block conteudo %}
+
+<h2>{{cliente[1]}}</h2>
+
+<p>Telefone: {{cliente[2]}}</p>
+
+<p>Carro: {{cliente[3]}}</p>
+
+<hr>
+
+<h3>Novo Serviço</h3>
+
+<form method="POST">
+
+<input name="servico" placeholder="Serviço"><br><br>
+
+<input name="valor" placeholder="Valor"><br><br>
+
+<input type="date" name="data"><br><br>
+
+<button>Salvar</button>
+
+</form>
+
+<hr>
+
+<h3>Histórico</h3>
+
+<table border="1">
+
+<tr>
+<th>Serviço</th>
+<th>Valor</th>
+<th>Data</th>
+</tr>
+
+{% for s in servicos %}
+
+<tr>
+<td>{{s[2]}}</td>
+<td>{{s[3]}}</td>
+<td>{{s[4]}}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

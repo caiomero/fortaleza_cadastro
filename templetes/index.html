@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block conteudo %}
+
+<h2>Clientes</h2>
+
+<form method="GET">
+<input type="text" name="busca" placeholder="Buscar cliente">
+<button>Buscar</button>
+</form>
+
+<a href="/novo_cliente">Novo Cliente</a>
+
+<table border="1">
+
+<tr>
+<th>Nome</th>
+<th>Telefone</th>
+<th>Carro</th>
+</tr>
+
+{% for c in clientes %}
+
+<tr>
+<td>
+<a href="/cliente/{{c[0]}}">
+{{c[1]}}
+</a>
+</td>
+
+<td>{{c[2]}}</td>
+<td>{{c[3]}}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}
